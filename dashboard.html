@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home — ReadSwap</title>
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="has-tab-bar">
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="wrap">
+    <a href="dashboard.html" class="brand">
+      <img src="assets/mascot.png" alt="">
+      ReadSwap
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="dashboard.html" class="active">Home</a>
+      <a href="my-books.html">My Books</a>
+      <a href="browse.html">Browse</a>
+      <a href="swaps.html">My Swaps</a>
+      <a href="book-club.html">Book Club</a>
+    </nav>
+    <div class="header-actions">
+      <a href="my-books.html#add" class="btn btn-primary btn-sm">+ Add book</a>
+      <div class="avatar" title="Anita Sharma" style="cursor:pointer" onclick="window.location.href='profile.html'">AS</div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="dashboard.html">Home</a>
+    <a href="my-books.html">My Books</a>
+    <a href="browse.html">Browse</a>
+    <a href="swaps.html">My Swaps</a>
+    <a href="book-club.html">Book Club</a>
+    <a href="profile.html">My Profile</a>
+  </nav>
+</header>
+
+<main class="app-main">
+  <div class="wrap">
+
+    <!-- ============ WELCOME BANNER ============ -->
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <p class="eyebrow">Lotus Valley School</p>
+        <h1>Good morning, Anita 👋</h1>
+        <p>3 new books were listed in your circle this week. Someone just added a book Aryan might love.</p>
+      </div>
+      <div class="welcome-stars">
+        <div class="stars-big">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8L5.7 21l1.7-7L2 9.2l7.1-.6L12 2z"/></svg>
+          32
+        </div>
+        <span class="text-xs text-soft">stars earned</span>
+      </div>
+    </div>
+
+    <!-- ============ QUICK STATS ============ -->
+    <div class="stat-row">
+      <div class="stat-card">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Books listed</span>
+      </div>
+      <div class="stat-card stat-card-alert">
+        <span class="stat-num">2</span>
+        <span class="stat-label">Swaps pending</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">1</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">128</span>
+        <span class="stat-label">Families in circle</span>
+      </div>
+    </div>
+
+    <!-- ============ MAIN GRID ============ -->
+    <div class="dash-grid">
+
+      <!-- LEFT COL: Feed + Browse -->
+      <div class="dash-main">
+
+        <!-- Pending action banner -->
+        <div class="action-banner">
+          <span class="action-banner-icon">🔄</span>
+          <div>
+            <strong>Priya Mehra wants to swap</strong>
+            <p>She's offering <em>Diary of a Wimpy Kid</em> for Aryan's <em>Percy Jackson #1</em>.</p>
+          </div>
+          <a href="swaps.html" class="btn btn-primary btn-sm">View swap</a>
+        </div>
+
+        <!-- Recently added in your circle -->
+        <div class="section-header">
+          <h2 class="section-title">New in your circle</h2>
+          <a href="browse.html" class="see-all">See all →</a>
+        </div>
+
+        <div class="book-grid">
+
+          <div class="book-card">
+            <div class="book-card-cover cover-sky">
+              <span>The Secret Garden</span>
+            </div>
+            <div class="book-card-info">
+              <h4>The Secret Garden</h4>
+              <p class="book-card-author">Frances H. Burnett</p>
+              <div class="book-card-meta">
+                <span class="tag tag-like-new">✨ Like new</span>
+                <span class="book-card-community">Block A</span>
+              </div>
+            </div>
+            <a href="browse.html" class="btn btn-sky btn-sm">Request swap</a>
+          </div>
+
+          <div class="book-card">
+            <div class="book-card-cover cover-pink">
+              <span>Geronimo Stilton #12</span>
+            </div>
+            <div class="book-card-info">
+              <h4>Geronimo Stilton #12</h4>
+              <p class="book-card-author">Geronimo Stilton</p>
+              <div class="book-card-meta">
+                <span class="tag tag-well-loved">💛 Well read</span>
+                <span class="book-card-community">Block C</span>
+              </div>
+            </div>
+            <a href="browse.html" class="btn btn-sky btn-sm">Request swap</a>
+          </div>
+
+          <div class="book-card">
+            <div class="book-card-cover cover-leaf">
+              <span>Wonder</span>
+            </div>
+            <div class="book-card-info">
+              <h4>Wonder</h4>
+              <p class="book-card-author">R.J. Palacio</p>
+              <div class="book-card-meta">
+                <span class="tag tag-good">📖 A bit loved</span>
+                <span class="book-card-community">Tower 2</span>
+              </div>
+            </div>
+            <a href="browse.html" class="btn btn-sky btn-sm">Request swap</a>
+          </div>
+
+          <div class="book-card">
+            <div class="book-card-cover cover-tangerine">
+              <span>Harry Potter #3</span>
+            </div>
+            <div class="book-card-info">
+              <h4>Harry Potter #3</h4>
+              <p class="book-card-author">J.K. Rowling</p>
+              <div class="book-card-meta">
+                <span class="tag tag-like-new">✨ Like new</span>
+                <span class="book-card-community">Block B</span>
+              </div>
+            </div>
+            <a href="browse.html" class="btn btn-sky btn-sm">Request swap</a>
+          </div>
+
+        </div><!-- /book-grid -->
+
+        <!-- Book Club Wall teaser -->
+        <div class="section-header" style="margin-top: var(--sp-7);">
+          <h2 class="section-title">Book Club Wall</h2>
+          <a href="book-club.html" class="see-all">See all →</a>
+        </div>
+
+        <div class="club-feed">
+
+          <div class="club-post">
+            <div class="avatar" style="background: var(--pink-pale);">RM</div>
+            <div class="club-post-body">
+              <div class="club-post-header">
+                <strong>Ritu Mehta</strong>
+                <span class="text-xs text-soft">just now</span>
+              </div>
+              <p class="club-post-book">📗 <em>Charlotte's Web</em></p>
+              <div class="club-post-rating">
+                <span class="star-filled">★★★★★</span>
+              </div>
+              <p class="club-post-review">"My daughter cried at the end but immediately asked for another E.B. White book. That's a win."</p>
+              <div class="club-post-reactions">
+                <button class="reaction-btn">❤️ 4</button>
+                <button class="reaction-btn">😭 2</button>
+                <button class="reaction-btn reaction-add">+ React</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="club-post">
+            <div class="avatar" style="background: var(--sky-pale);">PS</div>
+            <div class="club-post-body">
+              <div class="club-post-header">
+                <strong>Priya Sharma</strong>
+                <span class="text-xs text-soft">2 hrs ago</span>
+              </div>
+              <p class="club-post-book">📘 <em>Matilda</em></p>
+              <div class="club-post-rating">
+                <span class="star-filled">★★★★</span><span class="star-empty">★</span>
+              </div>
+              <p class="club-post-review">"Classic Roald Dahl magic. Rohan read it in two sittings — highly recommend for ages 7+."</p>
+              <div class="club-post-reactions">
+                <button class="reaction-btn">❤️ 7</button>
+                <button class="reaction-btn">📚 3</button>
+                <button class="reaction-btn reaction-add">+ React</button>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /club-feed -->
+      </div><!-- /dash-main -->
+
+      <!-- RIGHT COL: Sidebar -->
+      <aside class="dash-sidebar">
+
+        <!-- My books quick view -->
+        <div class="sidebar-card">
+          <div class="sidebar-card-head">
+            <h3>My shelf</h3>
+            <a href="my-books.html" class="see-all">Manage →</a>
+          </div>
+          <div class="my-shelf-list">
+            <div class="shelf-item">
+              <div class="shelf-dot cover-marigold"></div>
+              <div>
+                <strong>Percy Jackson #1</strong>
+                <span class="tag tag-like-new" style="font-size:0.65rem; padding: 0.15em 0.5em;">✨ Like new</span>
+              </div>
+              <span class="shelf-status shelf-status-pending">Swap req.</span>
+            </div>
+            <div class="shelf-item">
+              <div class="shelf-dot cover-sky"></div>
+              <div>
+                <strong>Diary of a Wimpy Kid</strong>
+                <span class="tag tag-good" style="font-size:0.65rem; padding: 0.15em 0.5em;">📖 A bit loved</span>
+              </div>
+              <span class="shelf-status shelf-status-available">Listed</span>
+            </div>
+            <div class="shelf-item">
+              <div class="shelf-dot cover-pink"></div>
+              <div>
+                <strong>The BFG</strong>
+                <span class="tag tag-well-loved" style="font-size:0.65rem; padding: 0.15em 0.5em;">💛 Well read</span>
+              </div>
+              <span class="shelf-status shelf-status-available">Listed</span>
+            </div>
+          </div>
+          <a href="add-book.html" class="btn btn-primary btn-block" style="margin-top: var(--sp-4);">+ Add a book</a>
+        </div>
+
+        <!-- Badges -->
+        <div class="sidebar-card">
+          <div class="sidebar-card-head">
+            <h3>Your badges</h3>
+            <a href="profile.html" class="see-all">All →</a>
+          </div>
+          <div class="badge-row">
+            <div class="badge-tile">
+              <div class="badge-circle">📚</div>
+              <span class="badge-label">First listing</span>
+            </div>
+            <div class="badge-tile">
+              <div class="badge-circle">🤝</div>
+              <span class="badge-label">First swap</span>
+            </div>
+            <div class="badge-tile">
+              <div class="badge-circle locked">⭐</div>
+              <span class="badge-label">5 swaps</span>
+            </div>
+            <div class="badge-tile">
+              <div class="badge-circle locked">🏆</div>
+              <span class="badge-label">Top sharer</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seasonal textbook teaser -->
+        <div class="sidebar-card sidebar-card-seasonal">
+          <div class="seasonal-icon">🎒</div>
+          <h3>Textbook season is here</h3>
+          <p>Class 4 textbooks are being handed down. Check if someone has what Aryan needs for next year.</p>
+          <a href="textbooks.html" class="btn btn-secondary btn-block">Browse textbooks</a>
+        </div>
+
+      </aside><!-- /dash-sidebar -->
+
+    </div><!-- /dash-grid -->
+
+  </div><!-- /wrap -->
+</main>
+
+<!-- Mobile tab bar -->
+<nav class="tab-bar" aria-label="Primary mobile">
+  <a href="dashboard.html" class="active">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-8 9 8M5 10v10h14V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Home
+  </a>
+  <a href="my-books.html">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h11a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 4h2a1 1 0 0 1 1 1v15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    My Books
+  </a>
+  <a href="browse.html">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    Browse
+  </a>
+  <a href="swaps.html">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M7 7h11l-3-3M17 17H6l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Swaps
+  </a>
+  <a href="book-club.html">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 17.3l-5.4 3 1-6-4.6-4 6.1-.6L12 4l2.9 5.7 6.1.6-4.6 4 1 6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    Club
+  </a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

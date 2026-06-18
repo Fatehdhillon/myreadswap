@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse — ReadSwap</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/browse.css">
+</head>
+<body class="has-tab-bar">
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="dashboard.html" class="brand"><img src="assets/mascot.png" alt="">ReadSwap</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="dashboard.html">Home</a>
+      <a href="my-books.html">My Books</a>
+      <a href="browse.html" class="active">Browse</a>
+      <a href="swaps.html">My Swaps</a>
+      <a href="book-club.html">Book Club</a>
+    </nav>
+    <div class="header-actions">
+      <a href="add-book.html" class="btn btn-primary btn-sm">+ Add book</a>
+      <div class="avatar" title="Anita Sharma">AS</div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="dashboard.html">Home</a><a href="my-books.html">My Books</a><a href="browse.html">Browse</a><a href="swaps.html">My Swaps</a><a href="book-club.html">Book Club</a>
+  </nav>
+</header>
+
+<main class="app-main">
+  <div class="wrap">
+
+    <div class="page-head">
+      <h1>Browse books</h1>
+      <p class="text-soft">All books available in the Lotus Valley School circle.</p>
+    </div>
+
+    <!-- Search + filters -->
+    <div class="browse-controls">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="searchInput" placeholder="Search by title or author…" aria-label="Search books">
+      </div>
+      <div class="filter-chips" role="group" aria-label="Filter by condition">
+        <button class="filter-chip active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="like-new">✨ Like new</button>
+        <button class="filter-chip" data-filter="a-bit-loved">📖 A bit loved</button>
+        <button class="filter-chip" data-filter="well-read">💛 Well read</button>
+      </div>
+      <div class="filter-chips" role="group" aria-label="Filter by type">
+        <button class="filter-chip active" data-type="all">Swap &amp; lend</button>
+        <button class="filter-chip" data-type="swap">Swap only</button>
+        <button class="filter-chip" data-type="lend">Lend only</button>
+      </div>
+    </div>
+
+    <!-- Results count -->
+    <p class="results-count"><strong id="resultCount">12</strong> books available</p>
+
+    <!-- Book grid -->
+    <div class="browse-grid" id="browseGrid">
+
+      <div class="browse-card" data-condition="like-new" data-type="swap">
+        <div class="browse-card-cover cover-sky">The Secret Garden</div>
+        <div class="browse-card-body">
+          <h4>The Secret Garden</h4>
+          <p class="browse-card-author">Frances H. Burnett</p>
+          <div class="browse-card-meta">
+            <span class="tag tag-like-new">✨ Like new</span>
+            <span class="browse-card-loc">📍 Block A</span>
+          </div>
+          <div class="browse-card-type">🔄 Permanent swap</div>
+        </div>
+        <button class="btn btn-primary btn-sm browse-req-btn" onclick="openSwapModal('The Secret Garden','Ritu Mehta')">Request swap</button>
+      </div>
+
+      <div class="browse-card" data-condition="well-read" data-type="swap">
+        <div class="browse-card-cover cover-pink">Geronimo Stilton #12</div>
+        <div class="browse-card-body">
+          <h4>Geronimo Stilton #12</h4>
+          <p class="browse-card-author">Geronimo Stilton</p>
+          <div class="browse-card-meta">
+            <span class="tag tag-well-loved">💛 Well read</span>
+            <span class="browse-card-loc">📍 Block C</span>
+          </div>
+          <div class="browse-card-type">🔄 Permanent swap</div>
+        </div>
+        <button class="btn btn-primary btn-sm browse-req-btn" onclick="openSwapModal('Geronimo Stilton #12','Priya Sharma')">Request swap</button>
+      </div>
+
+      <div class="browse-card" data-condition="a-bit-loved" data-type="swap">
+        <div class="browse-card-cover cover-leaf">Wonder</div>
+        <div class="browse-card-body">
+          <h4>Wonder</h4>
+          <p class="browse-card-author">R.J. Palacio</p>
+          <div class="browse-card-meta">
+            <span class="tag tag-good">📖 A bit loved</span>
+            <span class="browse-card-loc">📍 Tower 2</span>
+          </div>
+          <div class="browse-card-type">🤝 Either</div>
+        </div>
+        <button class="btn btn-primary btn-sm browse-req-btn" onclick="openSwapModal('Wonder','Kavita Rao')">Request swap</button>
+      </div>
+
+      <div class="browse-card" data-condition="like-new" data-type="swap">
+        <div class="browse-card-cover cover-tangerine">Harry Potter #3</div>
+        <div class="browse-card-body">
+          <h4>Harry Potter #3</h4>
+          <p class="browse-card-author">J.K. Rowling</p>
+          <div class="browse-card-meta">
+            <span class="tag tag-like-new">✨ Like new</span>
+            <span class="browse-card-loc">📍 Block B</span>
+          </div>
+          <div class="browse-card-type">🔄 Permanent swap</div>
+        </div>
+        <button class="btn btn-primary btn-sm browse-req-btn" onclick="openSwapModal('Harry Potter #3','Sunita Patel')">Request swap</button>
+      </div>
+
+      <div class="browse-card" data-condition="a-bit-loved" data-type="lend">
+        <div class="browse-card-cover cover-marigold">Charlotte's Web</div>
+        <div class="browse-card-body">
+          <h4>Charlotte's Web</h4>
+          <p class="browse-card-author">E.B. White</p>
+          <div class="browse-card-meta">
+            <span class="tag tag-good">📖 A bit loved</span>
+            <span class="browse-card-loc">📍 Block D</span>
+          </div>
+          <div class="browse-card-type">📤 Lending only</div>
+        </div>
+        <button class="btn btn-sky btn-sm browse-req-btn" onclick="openSwapModal('Charlotte\'s Web','Ritu Mehta')">Request to borrow</button>
+      </div>
+
+      <div class="browse-card" data-condition="like-new" data-type="swap">
+        <div class="browse-card-cover cover-sky">Diary of a Wimpy Kid #2</div>
+        <div class="browse-card-body">
+          <h4>Diary of a Wimpy Kid #2</h4>
+          <p class="browse-card-author">Jeff Kinney</p>
+          <div class="browse-card-meta">
+            <span class="tag tag-like-new">✨ Like new</span>
+            <span class="browse-card-loc">📍 Tower 1</span>
+          </div>
+          <div class="browse-card-type">🔄 Permanent swap</div>
+        </div>
+        <button class="btn btn-primary btn-sm browse-req-btn" onclick="openSwapModal('Diary of a Wimpy Kid #2','Meena Joshi')">Request swap</button>
+      </div>
+
+      <div class="browse-card" data-condition="well-read" data-type="swap">
+        <div class="browse-card-cover cover-pink">Matilda</div>
+        <div class="browse-card-body">
+          <h4>Matilda</h4>
+          <p class="browse-card-author">Roald Dahl</p>
+          <div class="browse-card-meta">
+            <span class="tag tag-well-loved">💛 Well read</span>
+            <span class="browse-card-loc">📍 Block A</span>
+          </div>
+          <div class="browse-card-type">🤝 Either</div>
+        </div>
+        <button class="btn btn-primary btn-sm browse-req-btn" onclick="openSwapModal('Matilda','Priya Mehra')">Request swap</button>
+      </div>
+
+      <div class="browse-card" data-condition="a-bit-loved" data-type="swap">
+        <div class="browse-card-cover cover-leaf">The Lion, the Witch and the Wardrobe</div>
+        <div class="browse-card-body">
+          <h4>The Lion, the Witch and the Wardrobe</h4>
+          <p class="browse-card-author">C.S. Lewis</p>
+          <div class="browse-card-meta">
+            <span class="tag tag-good">📖 A bit loved</span>
+            <span class="browse-card-loc">📍 Block C</span>
+          </div>
+          <div class="browse-card-type">🔄 Permanent swap</div>
+        </div>
+        <button class="btn btn-primary btn-sm browse-req-btn" onclick="openSwapModal('The Lion, the Witch and the Wardrobe','Ananya Singh')">Request swap</button>
+      </div>
+
+    </div><!-- /browse-grid -->
+
+  </div>
+</main>
+
+<!-- Swap request modal -->
+<div class="modal-overlay" id="swapModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeSwapModal()">✕</button>
+    <h3 id="modalTitle">Request swap</h3>
+    <p class="text-soft" id="modalSubtitle">You're requesting a swap with <strong id="modalOwner"></strong> for <strong id="modalBook"></strong>.</p>
+
+    <div class="field">
+      <label>Offer one of your books in return</label>
+      <div class="radio-card-group">
+        <label class="radio-card">
+          <input type="radio" name="offerBook" value="percy"> Percy Jackson #1 — <span class="tag tag-like-new" style="font-size:0.7rem">✨ Like new</span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="offerBook" value="wimpy"> Diary of a Wimpy Kid — <span class="tag tag-good" style="font-size:0.7rem">📖 A bit loved</span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="offerBook" value="bfg"> The BFG — <span class="tag tag-well-loved" style="font-size:0.7rem">💛 Well read</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="alert alert-info" style="margin-bottom: var(--sp-5);">
+      <span>💬</span>
+      <span>Once they accept, a private chat opens between you to arrange the handover.</span>
+    </div>
+
+    <div class="step-actions">
+      <button class="btn btn-ghost" onclick="closeSwapModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="sendSwapRequest()">Send swap request</button>
+    </div>
+  </div>
+</div>
+
+<!-- Success toast -->
+<div class="swap-toast" id="swapToast" hidden>
+  <span>✅</span> Swap request sent! You'll be notified when they respond.
+</div>
+
+<nav class="tab-bar" aria-label="Primary mobile">
+  <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-8 9 8M5 10v10h14V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</a>
+  <a href="my-books.html"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h11a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 4h2a1 1 0 0 1 1 1v15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>My Books</a>
+  <a href="browse.html" class="active"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Browse</a>
+  <a href="swaps.html"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7h11l-3-3M17 17H6l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Swaps</a>
+  <a href="book-club.html"><svg viewBox="0 0 24 24" fill="none"><path d="M12 17.3l-5.4 3 1-6-4.6-4 6.1-.6L12 4l2.9 5.7 6.1.6-4.6 4 1 6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Club</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/browse.js"></script>
+</body>
+</html>

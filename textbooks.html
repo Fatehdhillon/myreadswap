@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Textbooks — ReadSwap</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/textbooks.css">
+</head>
+<body class="has-tab-bar">
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="dashboard.html" class="brand"><img src="assets/mascot.png" alt="">ReadSwap</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="dashboard.html">Home</a>
+      <a href="my-books.html">My Books</a>
+      <a href="browse.html">Browse</a>
+      <a href="swaps.html">My Swaps</a>
+      <a href="book-club.html">Book Club</a>
+    </nav>
+    <div class="header-actions">
+      <a href="add-book.html" class="btn btn-primary btn-sm">+ Add book</a>
+      <div class="avatar" title="Anita Sharma">AS</div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="dashboard.html">Home</a><a href="my-books.html">My Books</a><a href="browse.html">Browse</a><a href="swaps.html">My Swaps</a><a href="book-club.html">Book Club</a>
+  </nav>
+</header>
+
+<main class="app-main">
+  <div class="wrap">
+
+    <a href="dashboard.html" class="back-link">← Back to Home</a>
+
+    <div class="textbook-hero">
+      <div class="textbook-hero-text">
+        <p class="eyebrow">Seasonal section</p>
+        <h1>🎒 Textbook handoff</h1>
+        <p>End-of-year textbooks passing from one class to the next. If your child just finished Grade 3, list the books here for incoming Grade 3 families — and browse what Grade 4 families are passing down to Aryan.</p>
+      </div>
+    </div>
+
+    <!-- Grade filter -->
+    <div class="filter-chips" style="margin-bottom: var(--sp-5);" role="group">
+      <button class="filter-chip active" data-grade="all">All grades</button>
+      <button class="filter-chip" data-grade="3">Grade 3 → 4</button>
+      <button class="filter-chip" data-grade="4">Grade 4 → 5</button>
+      <button class="filter-chip" data-grade="5">Grade 5 → 6</button>
+      <button class="filter-chip" data-grade="6">Grade 6 → 7</button>
+    </div>
+
+    <!-- Offer textbooks CTA -->
+    <div class="action-banner" style="margin-bottom: var(--sp-6);">
+      <span style="font-size:1.8rem;">📤</span>
+      <div>
+        <strong>Pass down Aryan's Grade 3 textbooks</strong>
+        <p>List them here so next year's Grade 3 families can find them easily.</p>
+      </div>
+      <a href="add-book.html" class="btn btn-primary btn-sm">List textbooks</a>
+    </div>
+
+    <div class="textbook-grid" id="textbookGrid">
+
+      <div class="textbook-card" data-grade="4">
+        <div class="textbook-badge">Grade 4 → 5</div>
+        <div class="textbook-info">
+          <h4>Mathematics Grade 4 — NCERT</h4>
+          <p class="text-soft text-sm">Passing down after this year</p>
+          <div class="textbook-meta">
+            <span class="tag tag-like-new">✨ Like new</span>
+            <span class="text-xs text-soft">📍 Block A</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm">Request</button>
+      </div>
+
+      <div class="textbook-card" data-grade="4">
+        <div class="textbook-badge">Grade 4 → 5</div>
+        <div class="textbook-info">
+          <h4>EVS Grade 4 — NCERT</h4>
+          <p class="text-soft text-sm">Set of 2 books available</p>
+          <div class="textbook-meta">
+            <span class="tag tag-good">📖 A bit loved</span>
+            <span class="text-xs text-soft">📍 Tower 2</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm">Request</button>
+      </div>
+
+      <div class="textbook-card" data-grade="3">
+        <div class="textbook-badge">Grade 3 → 4</div>
+        <div class="textbook-info">
+          <h4>English Marigold Grade 3</h4>
+          <p class="text-soft text-sm">All pages intact, some pencil marks</p>
+          <div class="textbook-meta">
+            <span class="tag tag-well-loved">💛 Well read</span>
+            <span class="text-xs text-soft">📍 Block C</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm">Request</button>
+      </div>
+
+      <div class="textbook-card" data-grade="5">
+        <div class="textbook-badge">Grade 5 → 6</div>
+        <div class="textbook-info">
+          <h4>Science Grade 5 — NCERT</h4>
+          <p class="text-soft text-sm">Barely used, bought but switched schools</p>
+          <div class="textbook-meta">
+            <span class="tag tag-like-new">✨ Like new</span>
+            <span class="text-xs text-soft">📍 Block B</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm">Request</button>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+<nav class="tab-bar" aria-label="Primary mobile">
+  <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-8 9 8M5 10v10h14V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</a>
+  <a href="my-books.html"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h11a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 4h2a1 1 0 0 1 1 1v15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>My Books</a>
+  <a href="browse.html"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Browse</a>
+  <a href="swaps.html"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7h11l-3-3M17 17H6l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Swaps</a>
+  <a href="book-club.html"><svg viewBox="0 0 24 24" fill="none"><path d="M12 17.3l-5.4 3 1-6-4.6-4 6.1-.6L12 4l2.9 5.7 6.1.6-4.6 4 1 6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Club</a>
+</nav>
+
+<script src="js/nav.js"></script>
+<script src="js/textbooks.js"></script>
+</body>
+</html>

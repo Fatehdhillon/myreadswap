@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Books — ReadSwap</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/my-books.css">
+</head>
+<body class="has-tab-bar">
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="dashboard.html" class="brand"><img src="assets/mascot.png" alt="">ReadSwap</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="dashboard.html">Home</a>
+      <a href="my-books.html" class="active">My Books</a>
+      <a href="browse.html">Browse</a>
+      <a href="swaps.html">My Swaps</a>
+      <a href="book-club.html">Book Club</a>
+    </nav>
+    <div class="header-actions">
+      <a href="add-book.html" class="btn btn-primary btn-sm">+ Add book</a>
+      <div class="avatar" title="Anita Sharma">AS</div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="dashboard.html">Home</a><a href="my-books.html">My Books</a><a href="browse.html">Browse</a><a href="swaps.html">My Swaps</a><a href="book-club.html">Book Club</a>
+  </nav>
+</header>
+
+<main class="app-main">
+  <div class="wrap">
+
+    <div class="page-head-row">
+      <div class="page-head">
+        <h1>My Books</h1>
+        <p class="text-soft">Books you've listed to swap or lend, and books you're looking for.</p>
+      </div>
+      <a href="add-book.html" class="btn btn-primary">+ Add a book</a>
+    </div>
+
+    <!-- TABS -->
+    <div class="shelf-tabs" role="tablist">
+      <button class="shelf-tab active" role="tab" data-tab="have" aria-selected="true">I Have (3)</button>
+      <button class="shelf-tab" role="tab" data-tab="want" aria-selected="false">I Want (2)</button>
+    </div>
+
+    <!-- HAVE panel -->
+    <div id="tab-have" class="shelf-panel">
+      <div class="shelf-grid">
+
+        <div class="shelf-card">
+          <div class="shelf-card-cover cover-marigold">Percy Jackson #1</div>
+          <div class="shelf-card-body">
+            <h4>Percy Jackson and the Lightning Thief</h4>
+            <p class="shelf-card-author">Rick Riordan</p>
+            <div class="shelf-card-tags">
+              <span class="tag tag-like-new">✨ Like new</span>
+              <span class="tag" style="background:var(--marigold-pale)">🔄 Permanent swap</span>
+            </div>
+            <div class="shelf-card-status status-pending">
+              <span>🔄 Swap requested by Priya Mehra</span>
+              <a href="swaps.html" class="link-sm">Review →</a>
+            </div>
+          </div>
+          <div class="shelf-card-actions">
+            <button class="btn btn-ghost btn-sm">Edit</button>
+            <button class="btn btn-ghost btn-sm text-danger">Remove</button>
+          </div>
+        </div>
+
+        <div class="shelf-card">
+          <div class="shelf-card-cover cover-sky">Diary of a Wimpy Kid</div>
+          <div class="shelf-card-body">
+            <h4>Diary of a Wimpy Kid</h4>
+            <p class="shelf-card-author">Jeff Kinney</p>
+            <div class="shelf-card-tags">
+              <span class="tag tag-good">📖 A bit loved</span>
+              <span class="tag" style="background:var(--sky-pale)">🤝 Either</span>
+            </div>
+            <div class="shelf-card-status status-available">
+              <span>✅ Listed — waiting for a match</span>
+            </div>
+          </div>
+          <div class="shelf-card-actions">
+            <button class="btn btn-ghost btn-sm">Edit</button>
+            <button class="btn btn-ghost btn-sm text-danger">Remove</button>
+          </div>
+        </div>
+
+        <div class="shelf-card">
+          <div class="shelf-card-cover cover-pink">The BFG</div>
+          <div class="shelf-card-body">
+            <h4>The BFG</h4>
+            <p class="shelf-card-author">Roald Dahl</p>
+            <div class="shelf-card-tags">
+              <span class="tag tag-well-loved">💛 Well read</span>
+              <span class="tag" style="background:var(--sky-pale)">📤 Lending only</span>
+            </div>
+            <div class="shelf-card-status status-available">
+              <span>✅ Listed — waiting for a match</span>
+            </div>
+          </div>
+          <div class="shelf-card-actions">
+            <button class="btn btn-ghost btn-sm">Edit</button>
+            <button class="btn btn-ghost btn-sm text-danger">Remove</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- WANT panel -->
+    <div id="tab-want" class="shelf-panel" hidden>
+      <div class="shelf-grid">
+
+        <div class="shelf-card">
+          <div class="shelf-card-cover cover-leaf">Harry Potter #4</div>
+          <div class="shelf-card-body">
+            <h4>Harry Potter and the Goblet of Fire</h4>
+            <p class="shelf-card-author">J.K. Rowling</p>
+            <div class="shelf-card-tags">
+              <span class="tag" style="background:var(--leaf-pale)">🔍 Looking for this</span>
+            </div>
+            <div class="shelf-card-status status-available">
+              <span>👀 Watching — no match yet</span>
+            </div>
+          </div>
+          <div class="shelf-card-actions">
+            <button class="btn btn-ghost btn-sm">Edit</button>
+            <button class="btn btn-ghost btn-sm text-danger">Remove</button>
+          </div>
+        </div>
+
+        <div class="shelf-card">
+          <div class="shelf-card-cover cover-tangerine">Matilda</div>
+          <div class="shelf-card-body">
+            <h4>Matilda</h4>
+            <p class="shelf-card-author">Roald Dahl</p>
+            <div class="shelf-card-tags">
+              <span class="tag" style="background:var(--leaf-pale)">🔍 Looking for this</span>
+            </div>
+            <div class="shelf-card-status status-match">
+              <span>🎉 Match found! Priya has this</span>
+              <a href="browse.html" class="link-sm">Request swap →</a>
+            </div>
+          </div>
+          <div class="shelf-card-actions">
+            <button class="btn btn-ghost btn-sm">Edit</button>
+            <button class="btn btn-ghost btn-sm text-danger">Remove</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Empty state (hidden by default) -->
+    <div class="empty-state" id="emptyState" hidden>
+      <img src="assets/mascot.png" alt="">
+      <h3>Your shelf is empty</h3>
+      <p>List a book your child has finished — that's how swaps start.</p>
+      <a href="add-book.html" class="btn btn-primary">Add your first book</a>
+    </div>
+
+  </div>
+</main>
+
+<nav class="tab-bar" aria-label="Primary mobile">
+  <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-8 9 8M5 10v10h14V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</a>
+  <a href="my-books.html" class="active"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h11a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 4h2a1 1 0 0 1 1 1v15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>My Books</a>
+  <a href="browse.html"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Browse</a>
+  <a href="swaps.html"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7h11l-3-3M17 17H6l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Swaps</a>
+  <a href="book-club.html"><svg viewBox="0 0 24 24" fill="none"><path d="M12 17.3l-5.4 3 1-6-4.6-4 6.1-.6L12 4l2.9 5.7 6.1.6-4.6 4 1 6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Club</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/my-books.js"></script>
+</body>
+</html>

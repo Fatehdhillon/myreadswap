@@ -1,0 +1,138 @@
+/* =====================================================
+   MY SWAPS
+   ===================================================== */
+.swap-section-title {
+  font-size: var(--fs-md);
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin: 0 0 var(--sp-4);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.badge-count {
+  background: var(--tangerine);
+  color: var(--paper);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  padding: 0.15em 0.6em;
+}
+
+.swap-card {
+  background: var(--paper);
+  border: var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+@media (min-width: 760px) {
+  .swap-card { flex-direction: row; align-items: flex-start; }
+}
+.swap-card-urgent { border-color: var(--tangerine); background: var(--marigold-pale); }
+.swap-card-done   { opacity: 0.7; }
+
+.swap-card-books {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+}
+.swap-book { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); }
+.swap-cover {
+  width: 80px; height: 104px;
+  border-radius: var(--radius-sm);
+  border: 2.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.65rem;
+  color: var(--paper);
+  text-align: center;
+  padding: var(--sp-2);
+  position: relative;
+}
+.swap-cover::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 7px;
+  background: rgba(0,0,0,0.15);
+}
+.swap-book-label { font-size: var(--fs-xs); color: var(--ink-soft); font-weight: 600; }
+.swap-arrow { font-size: 1.8rem; color: var(--ink-soft); padding: 0 var(--sp-1); }
+
+.swap-card-info { flex: 1; }
+.swap-party {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+.swap-party strong { display: block; font-family: var(--font-display); }
+.swap-card-note { margin: 0 0 var(--sp-4); }
+.swap-card-actions { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+
+.swap-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  font-family: var(--font-display);
+  padding: 0.35em 0.9em;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink);
+  margin-bottom: var(--sp-4);
+}
+.status-active { background: var(--leaf-pale); color: var(--leaf); }
+.status-done   { background: var(--cream-deep); color: var(--ink-soft); }
+
+/* Chat */
+.swap-chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-3);
+  max-height: 220px;
+  overflow-y: auto;
+}
+.chat-msg { display: flex; flex-direction: column; max-width: 80%; }
+.chat-them { align-self: flex-start; }
+.chat-me   { align-self: flex-end; align-items: flex-end; }
+.chat-bubble {
+  padding: 0.6em 1em;
+  border-radius: 16px;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+.chat-them .chat-bubble {
+  background: var(--paper);
+  border: 2px solid rgba(45,27,46,0.12);
+  border-radius: 4px 16px 16px 16px;
+}
+.chat-me .chat-bubble {
+  background: var(--sky);
+  color: var(--paper);
+  border-radius: 16px 16px 4px 16px;
+}
+.chat-time { font-size: var(--fs-xs); color: var(--ink-soft); margin-top: 3px; padding: 0 4px; }
+
+.chat-input-row {
+  display: flex;
+  gap: var(--sp-2);
+}
+.chat-input {
+  flex: 1;
+  font-size: var(--fs-sm);
+  padding: 0.6em 1em;
+}

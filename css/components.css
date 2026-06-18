@@ -1,0 +1,542 @@
+/* ==========================================================================
+   READSWAP — COMPONENTS
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------
+   Buttons — chunky, hand-drawn, with a pressable "pop" shadow
+   --------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-base);
+  padding: 0.85em 1.6em;
+  border-radius: var(--radius-pill);
+  border: var(--border-soft);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s var(--ease-bounce), box-shadow 0.15s var(--ease-out);
+  white-space: nowrap;
+}
+.btn:hover { text-decoration: none; }
+.btn:active { transform: translateY(2px); }
+
+.btn-primary {
+  background: var(--tangerine);
+  color: var(--paper);
+  box-shadow: var(--shadow-pop);
+}
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-primary:active { transform: translateY(1px); box-shadow: 0 2px 0 rgba(45,27,46,0.12); }
+
+.btn-secondary {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+}
+.btn-secondary:hover { transform: translateY(-2px); }
+
+.btn-sky {
+  background: var(--sky);
+  color: var(--paper);
+  box-shadow: var(--shadow-pop);
+}
+.btn-sky:hover { transform: translateY(-2px); }
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-soft);
+  box-shadow: none;
+  padding: 0.85em 1.2em;
+}
+.btn-ghost:hover { color: var(--ink); text-decoration: none; background: rgba(45,27,46,0.05); }
+
+.btn-block { width: 100%; }
+.btn-sm { font-size: var(--fs-sm); padding: 0.6em 1.2em; }
+
+.btn:disabled, .btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ---------------------------------------------------------------------
+   Cards
+   --------------------------------------------------------------------- */
+.card {
+  background: var(--paper);
+  border: var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-5);
+}
+
+.card-flat {
+  background: var(--paper);
+  border-radius: var(--radius-md);
+  padding: var(--sp-5);
+}
+
+/* A "page corner" curl — signature detail used sparingly on book covers */
+.curl-corner {
+  position: relative;
+  overflow: hidden;
+}
+.curl-corner::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, transparent 50%, rgba(45,27,46,0.08) 50%);
+  border-radius: 0 var(--radius-md) 0 0;
+}
+
+/* ---------------------------------------------------------------------
+   Book cover swatches (used on listing cards)
+   --------------------------------------------------------------------- */
+.book-cover {
+  border-radius: var(--radius-sm);
+  border: 2.5px solid var(--ink);
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  text-align: center;
+  padding: var(--sp-3);
+  color: var(--paper);
+  position: relative;
+}
+.book-cover::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 10px;
+  background: rgba(0,0,0,0.12);
+  border-right: 2px solid rgba(0,0,0,0.1);
+}
+.cover-marigold { background: var(--marigold); }
+.cover-sky      { background: var(--sky); }
+.cover-pink     { background: var(--pink); }
+.cover-tangerine{ background: var(--tangerine); }
+.cover-leaf     { background: var(--leaf); }
+
+/* ---------------------------------------------------------------------
+   Condition tags
+   --------------------------------------------------------------------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  padding: 0.3em 0.75em;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink);
+}
+.tag-like-new   { background: var(--leaf-pale); }
+.tag-well-loved { background: var(--marigold-pale); }
+.tag-good       { background: var(--sky-pale); }
+.tag-worn       { background: var(--pink-pale); }
+
+/* ---------------------------------------------------------------------
+   Stars / points pill
+   --------------------------------------------------------------------- */
+.stars-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  background: var(--marigold-pale);
+  color: var(--marigold-deep);
+  border: 2px solid var(--marigold-deep);
+  padding: 0.35em 0.9em;
+  border-radius: var(--radius-pill);
+}
+.stars-pill svg { width: 1.1em; height: 1.1em; }
+
+/* ---------------------------------------------------------------------
+   Badges (achievements)
+   --------------------------------------------------------------------- */
+.badge-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  text-align: center;
+  width: 96px;
+}
+.badge-circle {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  background: var(--cream-deep);
+}
+.badge-circle.locked {
+  background: #EFEAE3;
+  opacity: 0.55;
+  filter: grayscale(0.4);
+}
+.badge-tile .badge-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------------
+   Forms
+   --------------------------------------------------------------------- */
+.field { margin-bottom: var(--sp-4); }
+.field label {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  margin-bottom: 0.4em;
+  color: var(--ink);
+}
+.field .hint {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+  margin-top: 0.35em;
+}
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  padding: 0.75em 1em;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--sky-deep);
+  outline-offset: 2px;
+}
+textarea { resize: vertical; min-height: 90px; }
+
+.field-error {
+  border-color: var(--danger) !important;
+}
+.error-text {
+  color: var(--danger);
+  font-size: var(--fs-xs);
+  margin-top: 0.35em;
+  display: block;
+}
+
+.radio-card-group { display: grid; gap: var(--sp-3); }
+.radio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-4);
+  cursor: pointer;
+  background: var(--paper);
+  transition: background 0.15s var(--ease-out);
+}
+.radio-card:has(input:checked) {
+  background: var(--sky-pale);
+}
+.radio-card input { width: auto; margin-top: 3px; }
+
+/* ---------------------------------------------------------------------
+   Top navigation
+   --------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--cream);
+  border-bottom: 2.5px solid var(--ink);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: var(--sp-3);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.brand img { height: 38px; width: auto; flex-shrink: 0; }
+
+@media (min-width: 880px) {
+  .brand { font-size: var(--fs-md); }
+  .brand img { height: 44px; }
+}
+
+.main-nav {
+  display: none;
+  align-items: center;
+  gap: var(--sp-6);
+}
+.main-nav a {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+.main-nav a:hover { color: var(--tangerine); text-decoration: none; }
+.main-nav a.active { color: var(--tangerine); }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+/* On small screens, collapse the text login link and shrink the CTA so
+   the header never wraps or overflows; full actions return at desktop width */
+.header-actions .btn-ghost { display: none; }
+.header-actions .btn-primary {
+  font-size: var(--fs-xs);
+  padding: 0.65em 1.1em;
+}
+
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: var(--radius-sm);
+  border: 2.5px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (min-width: 880px) {
+  .main-nav { display: flex; }
+  .menu-toggle { display: none; }
+  .header-actions .btn-ghost { display: inline-flex; }
+  .header-actions .btn-primary {
+    font-size: var(--fs-base);
+    padding: 0.85em 1.6em;
+  }
+}
+
+/* Mobile slide-down menu */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: var(--sp-1);
+  border-bottom: 2.5px solid var(--ink);
+  background: var(--cream);
+  padding: var(--sp-3) var(--sp-5) var(--sp-5);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  padding: 0.7em 0.4em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1.5px solid rgba(45,27,46,0.08);
+}
+
+@media (min-width: 880px) {
+  .mobile-menu { display: none !important; }
+}
+
+/* ---------------------------------------------------------------------
+   Bottom tab bar (mobile only) — primary nav pattern on small screens
+   --------------------------------------------------------------------- */
+.tab-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-around;
+  background: var(--paper);
+  border-top: 2.5px solid var(--ink);
+  padding: 0.4rem 0.2rem calc(0.4rem + env(safe-area-inset-bottom));
+}
+.tab-bar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2em;
+  font-size: 0.65rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink-soft);
+  flex: 1;
+  padding: 0.3em 0;
+}
+.tab-bar a svg { width: 22px; height: 22px; }
+.tab-bar a.active { color: var(--tangerine); }
+
+@media (min-width: 880px) {
+  .tab-bar { display: none; }
+}
+
+/* Reserve space above mobile bottom bar so content isn't hidden behind it */
+.has-tab-bar { padding-bottom: 84px; }
+@media (min-width: 880px) {
+  .has-tab-bar { padding-bottom: 0; }
+}
+
+/* ---------------------------------------------------------------------
+   Footer
+   --------------------------------------------------------------------- */
+.site-footer {
+  background: var(--ink);
+  color: var(--cream-deep);
+  padding: var(--sp-7) 0 var(--sp-6);
+  margin-top: var(--sp-8);
+}
+.site-footer a { color: var(--cream-deep); opacity: 0.85; }
+.site-footer a:hover { opacity: 1; }
+.footer-grid {
+  display: grid;
+  gap: var(--sp-6);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+}
+.footer-bottom {
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-5);
+  border-top: 1.5px solid rgba(255,248,231,0.15);
+  font-size: var(--fs-xs);
+  opacity: 0.7;
+}
+
+/* ---------------------------------------------------------------------
+   Empty states
+   --------------------------------------------------------------------- */
+.empty-state {
+  text-align: center;
+  padding: var(--sp-8) var(--sp-5);
+}
+.empty-state img { width: 140px; margin: 0 auto var(--sp-4); }
+.empty-state h3 { margin-bottom: var(--sp-2); }
+.empty-state p { max-width: 360px; margin-inline: auto; }
+
+/* ---------------------------------------------------------------------
+   Toast / inline alert
+   --------------------------------------------------------------------- */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  border-radius: var(--radius-sm);
+  border: 2.5px solid var(--ink);
+  padding: var(--sp-4);
+  font-size: var(--fs-sm);
+}
+.alert-info    { background: var(--sky-pale); }
+.alert-success { background: var(--leaf-pale); }
+.alert-warn    { background: var(--marigold-pale); }
+.alert-danger  { background: var(--pink-pale); }
+
+/* ---------------------------------------------------------------------
+   Modal (used for swap request / confirm dialogs)
+   --------------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(45,27,46,0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-5);
+  z-index: 100;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--paper);
+  border: var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  max-width: 460px;
+  width: 100%;
+  padding: var(--sp-6);
+  max-height: 86vh;
+  overflow-y: auto;
+}
+.modal-close {
+  background: none; border: none; cursor: pointer;
+  font-size: 1.4rem; line-height: 1;
+  color: var(--ink-soft);
+  float: right;
+}
+
+/* ---------------------------------------------------------------------
+   Avatar initials circle (for chat / community lists — never photos required)
+   --------------------------------------------------------------------- */
+.avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--sky-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+/* ── Toast notification ─────────────────────────────────────── */
+.bb-toast {
+  position: fixed;
+  bottom: calc(90px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  padding: 0.8em 1.6em;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-pop);
+  white-space: nowrap;
+  z-index: 300;
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+.bb-toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+.bb-toast-success { background: var(--leaf); }
+.bb-toast-error   { background: var(--danger); }
+.bb-toast-info    { background: var(--sky-deep); }
+@media (min-width: 880px) {
+  .bb-toast { bottom: 2rem; }
+}

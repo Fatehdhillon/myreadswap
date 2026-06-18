@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Club — ReadSwap</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/book-club.css">
+</head>
+<body class="has-tab-bar">
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="dashboard.html" class="brand"><img src="assets/mascot.png" alt="">ReadSwap</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="dashboard.html">Home</a>
+      <a href="my-books.html">My Books</a>
+      <a href="browse.html">Browse</a>
+      <a href="swaps.html">My Swaps</a>
+      <a href="book-club.html" class="active">Book Club</a>
+    </nav>
+    <div class="header-actions">
+      <a href="add-book.html" class="btn btn-primary btn-sm">+ Add book</a>
+      <div class="avatar" title="Anita Sharma">AS</div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="dashboard.html">Home</a><a href="my-books.html">My Books</a><a href="browse.html">Browse</a><a href="swaps.html">My Swaps</a><a href="book-club.html">Book Club</a>
+  </nav>
+</header>
+
+<main class="app-main">
+  <div class="wrap-narrow">
+
+    <div class="page-head">
+      <h1>Book Club Wall</h1>
+      <p class="text-soft">See what families in your circle are reading and loving — no chat, just honest reviews and quick reactions.</p>
+    </div>
+
+    <!-- Add a review -->
+    <div class="add-review-card card">
+      <h3>Write a review</h3>
+      <div class="field">
+        <label for="reviewTitle">Book title</label>
+        <input type="text" id="reviewTitle" placeholder="e.g. Charlotte's Web">
+      </div>
+      <div class="field">
+        <label>Rating</label>
+        <div class="star-picker" id="starPicker">
+          <button class="star-btn" data-val="1" aria-label="1 star">★</button>
+          <button class="star-btn" data-val="2" aria-label="2 stars">★</button>
+          <button class="star-btn" data-val="3" aria-label="3 stars">★</button>
+          <button class="star-btn" data-val="4" aria-label="4 stars">★</button>
+          <button class="star-btn" data-val="5" aria-label="5 stars">★</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="reviewText">Your review <span class="text-soft">(optional)</span></label>
+        <textarea id="reviewText" placeholder="What did your child think? Who's it best suited for?"></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="submitReview()">Post review</button>
+    </div>
+
+    <!-- Feed -->
+    <div class="club-wall" id="clubWall">
+
+      <div class="wall-post">
+        <div class="wall-post-header">
+          <div class="avatar" style="background:var(--pink-pale);">RM</div>
+          <div>
+            <strong>Ritu Mehta</strong>
+            <span class="text-xs text-soft">Block A · just now</span>
+          </div>
+        </div>
+        <div class="wall-post-book">
+          <div class="wall-cover cover-leaf">Charlotte's Web</div>
+          <div>
+            <h4>Charlotte's Web</h4>
+            <p class="wall-author text-soft">E.B. White</p>
+            <div class="wall-stars"><span style="color:var(--marigold)">★★★★★</span></div>
+          </div>
+        </div>
+        <p class="wall-review">"My daughter cried at the end but immediately asked for another E.B. White book. That's a win. Great for ages 7–10."</p>
+        <div class="wall-reactions">
+          <button class="reaction-btn" onclick="react(this)">❤️ <span>4</span></button>
+          <button class="reaction-btn" onclick="react(this)">😭 <span>2</span></button>
+          <button class="reaction-btn" onclick="react(this)">📚 <span>1</span></button>
+          <button class="reaction-btn reaction-add" onclick="showEmojiPicker(this)">+ React</button>
+        </div>
+      </div>
+
+      <div class="wall-post">
+        <div class="wall-post-header">
+          <div class="avatar" style="background:var(--sky-pale);">PS</div>
+          <div>
+            <strong>Priya Sharma</strong>
+            <span class="text-xs text-soft">Tower 2 · 2 hrs ago</span>
+          </div>
+        </div>
+        <div class="wall-post-book">
+          <div class="wall-cover cover-pink">Matilda</div>
+          <div>
+            <h4>Matilda</h4>
+            <p class="wall-author text-soft">Roald Dahl</p>
+            <div class="wall-stars"><span style="color:var(--marigold)">★★★★</span><span style="color:#ddd">★</span></div>
+          </div>
+        </div>
+        <p class="wall-review">"Classic Roald Dahl magic. Rohan read it in two sittings — highly recommend for ages 7+."</p>
+        <div class="wall-reactions">
+          <button class="reaction-btn" onclick="react(this)">❤️ <span>7</span></button>
+          <button class="reaction-btn" onclick="react(this)">📚 <span>3</span></button>
+          <button class="reaction-btn reaction-add" onclick="showEmojiPicker(this)">+ React</button>
+        </div>
+      </div>
+
+      <div class="wall-post">
+        <div class="wall-post-header">
+          <div class="avatar" style="background:var(--marigold-pale);">KR</div>
+          <div>
+            <strong>Kavita Rao</strong>
+            <span class="text-xs text-soft">Block C · yesterday</span>
+          </div>
+        </div>
+        <div class="wall-post-book">
+          <div class="wall-cover cover-sky">The Secret Garden</div>
+          <div>
+            <h4>The Secret Garden</h4>
+            <p class="wall-author text-soft">Frances H. Burnett</p>
+            <div class="wall-stars"><span style="color:var(--marigold)">★★★</span><span style="color:#ddd">★★</span></div>
+          </div>
+        </div>
+        <p class="wall-review">"Lovely story but a bit slow-paced for younger readers. Best for 10+ who enjoy gentle adventures."</p>
+        <div class="wall-reactions">
+          <button class="reaction-btn" onclick="react(this)">👍 <span>5</span></button>
+          <button class="reaction-btn reaction-add" onclick="showEmojiPicker(this)">+ React</button>
+        </div>
+      </div>
+
+    </div><!-- /club-wall -->
+
+    <!-- Emoji picker (hidden) -->
+    <div class="emoji-picker" id="emojiPicker" hidden>
+      <button onclick="pickEmoji('❤️')">❤️</button>
+      <button onclick="pickEmoji('😂')">😂</button>
+      <button onclick="pickEmoji('😭')">😭</button>
+      <button onclick="pickEmoji('📚')">📚</button>
+      <button onclick="pickEmoji('👍')">👍</button>
+      <button onclick="pickEmoji('🤩')">🤩</button>
+    </div>
+
+  </div>
+</main>
+
+<nav class="tab-bar" aria-label="Primary mobile">
+  <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-8 9 8M5 10v10h14V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</a>
+  <a href="my-books.html"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h11a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 4h2a1 1 0 0 1 1 1v15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>My Books</a>
+  <a href="browse.html"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Browse</a>
+  <a href="swaps.html"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7h11l-3-3M17 17H6l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Swaps</a>
+  <a href="book-club.html" class="active"><svg viewBox="0 0 24 24" fill="none"><path d="M12 17.3l-5.4 3 1-6-4.6-4 6.1-.6L12 4l2.9 5.7 6.1.6-4.6 4 1 6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Club</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/book-club.js"></script>
+</body>
+</html>
