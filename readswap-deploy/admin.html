@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — ReadSwap</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+.admin-header { background: var(--ink); color: var(--cream); padding: var(--sp-4) 0; margin-bottom: var(--sp-6); }
+.admin-header .wrap { display: flex; align-items: center; justify-content: space-between; }
+.admin-header h1 { font-size: var(--fs-lg); color: var(--cream); margin: 0; }
+.admin-login { max-width: 420px; margin: var(--sp-8) auto; }
+.admin-grid { display: grid; gap: var(--sp-6); grid-template-columns: 1fr; }
+@media (min-width: 900px) { .admin-grid { grid-template-columns: 1fr 1fr; } }
+.admin-card { background: var(--paper); border: var(--border-soft); border-radius: var(--radius-md); padding: var(--sp-5); }
+.admin-card h2 { font-size: var(--fs-md); margin-bottom: var(--sp-4); }
+.community-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1.5px solid rgba(45,27,46,0.08); flex-wrap: wrap; }
+.community-row:last-child { border-bottom: none; }
+.community-row strong { font-family: var(--font-display); display: block; }
+.code-pill { font-family: monospace; background: var(--cream-deep); border: 2px solid var(--ink); border-radius: var(--radius-sm); padding: 0.2em 0.7em; font-size: var(--fs-sm); letter-spacing: 0.05em; cursor: pointer; }
+.code-pill:hover { background: var(--marigold-pale); }
+.stat-chip { font-size: var(--fs-xs); font-weight: 700; background: var(--sky-pale); color: var(--sky-deep); border-radius: var(--radius-pill); padding: 0.2em 0.7em; }
+.type-badge { font-size: var(--fs-xs); font-weight: 700; font-family: var(--font-display); padding: 0.2em 0.7em; border-radius: var(--radius-pill); }
+.type-school  { background: var(--marigold-pale); color: var(--marigold-deep); }
+.type-society { background: var(--sky-pale); color: var(--sky-deep); }
+</style>
+</head>
+<body>
+
+<div class="admin-header">
+  <div class="wrap">
+    <h1>🛡️ ReadSwap Admin</h1>
+    <button class="btn btn-secondary btn-sm" id="adminLogoutBtn" hidden>Log out</button>
+  </div>
+</div>
+
+<!-- Login gate -->
+<div class="wrap" id="adminLoginPanel">
+  <div class="admin-login card">
+    <h2>Admin access</h2>
+    <p class="text-soft">Enter the admin password to continue.</p>
+    <div class="field">
+      <label for="adminPassword">Password</label>
+      <input type="password" id="adminPassword" placeholder="Admin password">
+      <span class="error-text" id="adminPassError" hidden>Incorrect password.</span>
+    </div>
+    <button class="btn btn-primary btn-block" id="adminLoginBtn">Continue</button>
+  </div>
+</div>
+
+<!-- Admin dashboard -->
+<main class="wrap" id="adminDashboard" hidden>
+
+  <div class="admin-grid">
+
+    <!-- Create new community -->
+    <div class="admin-card">
+      <h2>Create community</h2>
+      <div class="field">
+        <label for="newCommunityName">School / society name</label>
+        <input type="text" id="newCommunityName" placeholder="e.g. Springdale Public School">
+      </div>
+      <div class="field">
+        <label for="newCommunityType">Type</label>
+        <select id="newCommunityType">
+          <option value="school">School</option>
+          <option value="society">Society</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="newInviteCode">Invite code <span class="text-soft">(uppercase, no spaces)</span></label>
+        <div style="display:flex;gap:var(--sp-2)">
+          <input type="text" id="newInviteCode" placeholder="e.g. SPRINGDALE-PS" style="text-transform:uppercase">
+          <button class="btn btn-secondary btn-sm" id="generateCodeBtn" type="button">Generate</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="newMaxUses">Max registrations</label>
+        <input type="number" id="newMaxUses" value="200" min="1">
+      </div>
+      <button class="btn btn-primary btn-block" id="createCommunityBtn">Create community</button>
+      <div class="alert alert-success" id="createSuccess" hidden style="margin-top:var(--sp-4)">
+        <span>✅</span><span id="createSuccessMsg"></span>
+      </div>
+    </div>
+
+    <!-- Existing communities -->
+    <div class="admin-card">
+      <h2>All communities</h2>
+      <div id="communityList">
+        <p class="text-soft">Loading…</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Members table -->
+  <div class="admin-card" style="margin-top:var(--sp-6)">
+    <h2>Recent registrations</h2>
+    <div id="memberList"><p class="text-soft">Select a community above to see members.</p></div>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://abccfzniblzdpabszqbb.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_am-V1Gz14Y_-jJxTfM6vCw_ZAMogjn8';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// Simple admin password — change this to something only you know
+const ADMIN_PASSWORD = 'readswap2026';
+
+// ── Password gate ─────────────────────────────────────────────
+document.getElementById('adminLoginBtn').addEventListener('click', () => {
+  const pw = document.getElementById('adminPassword').value;
+  if (pw === ADMIN_PASSWORD) {
+    document.getElementById('adminLoginPanel').hidden = true;
+    document.getElementById('adminDashboard').hidden  = false;
+    document.getElementById('adminLogoutBtn').hidden  = false;
+    loadCommunities();
+  } else {
+    document.getElementById('adminPassError').hidden = false;
+  }
+});
+document.getElementById('adminPassword').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('adminLoginBtn').click();
+});
+document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+  document.getElementById('adminLoginPanel').hidden = false;
+  document.getElementById('adminDashboard').hidden  = true;
+  document.getElementById('adminLogoutBtn').hidden  = true;
+  document.getElementById('adminPassword').value    = '';
+});
+
+// ── Generate invite code ──────────────────────────────────────
+document.getElementById('generateCodeBtn').addEventListener('click', () => {
+  const name = document.getElementById('newCommunityName').value.trim();
+  if (name) {
+    const code = name.toUpperCase().replace(/[^A-Z0-9]/g, '-').replace(/-+/g, '-').slice(0,20);
+    document.getElementById('newInviteCode').value = code;
+  } else {
+    document.getElementById('newInviteCode').value = 'BB-' + Math.random().toString(36).slice(2,7).toUpperCase();
+  }
+});
+document.getElementById('newInviteCode').addEventListener('input', e => {
+  e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+});
+
+// ── Create community ─────────────────────────────────────────
+document.getElementById('createCommunityBtn').addEventListener('click', async () => {
+  const name    = document.getElementById('newCommunityName').value.trim();
+  const type    = document.getElementById('newCommunityType').value;
+  const code    = document.getElementById('newInviteCode').value.trim();
+  const maxUses = Number(document.getElementById('newMaxUses').value) || 200;
+
+  if (!name || !code) { alert('Please fill in name and invite code.'); return; }
+
+  const btn = document.getElementById('createCommunityBtn');
+  btn.textContent = 'Creating…'; btn.disabled = true;
+
+  // Insert community
+  const { data: community, error: commErr } = await sb.from('communities')
+    .insert({ name, type, invite_code: code })
+    .select().single();
+
+  if (commErr) {
+    alert('Error: ' + commErr.message);
+    btn.textContent = 'Create community'; btn.disabled = false;
+    return;
+  }
+
+  // Insert invite code
+  await sb.from('invite_codes').insert({ code, community_id: community.id, max_uses: maxUses });
+
+  btn.textContent = 'Create community'; btn.disabled = false;
+  const successEl = document.getElementById('createSuccess');
+  document.getElementById('createSuccessMsg').textContent =
+    `"${name}" created! Invite code: ${code}`;
+  successEl.hidden = false;
+
+  document.getElementById('newCommunityName').value = '';
+  document.getElementById('newInviteCode').value = '';
+  await loadCommunities();
+});
+
+// ── Load communities ─────────────────────────────────────────
+async function loadCommunities() {
+  const { data: communities } = await sb.from('communities')
+    .select('*, invite_codes(code, uses_count, max_uses, active)')
+    .order('created_at', { ascending: false });
+
+  const list = document.getElementById('communityList');
+  if (!communities?.length) {
+    list.innerHTML = '<p class="text-soft">No communities yet.</p>';
+    return;
+  }
+
+  list.innerHTML = communities.map(c => {
+    const code = c.invite_codes?.[0];
+    const uses = code?.uses_count || 0;
+    const max  = code?.max_uses || 200;
+    return `
+      <div class="community-row">
+        <div>
+          <strong>${c.name}</strong>
+          <span class="type-badge type-${c.type}">${c.type}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap">
+          <span class="code-pill" onclick="copyCode('${code?.code||''}')" title="Click to copy">
+            ${code?.code || 'no code'}
+          </span>
+          <span class="stat-chip">${uses}/${max} joined</span>
+          ${!c.active ? '<span class="stat-chip" style="background:var(--pink-pale);color:var(--danger)">Inactive</span>' : ''}
+          <button class="btn btn-ghost btn-sm" onclick="loadMembers('${c.id}','${c.name}')">Members</button>
+          ${c.active
+            ? `<button class="btn btn-ghost btn-sm text-danger" onclick="deactivate('${c.id}')">Deactivate</button>`
+            : `<button class="btn btn-ghost btn-sm" onclick="reactivate('${c.id}')">Reactivate</button>`}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function copyCode(code) {
+  navigator.clipboard.writeText(code).then(() => alert(`Copied: ${code}`));
+}
+
+async function deactivate(id) {
+  if (!confirm('Deactivate this community? No new members can join.')) return;
+  await sb.from('communities').update({ active: false }).eq('id', id);
+  await sb.from('invite_codes').update({ active: false }).eq('community_id', id);
+  await loadCommunities();
+}
+
+async function reactivate(id) {
+  await sb.from('communities').update({ active: true }).eq('id', id);
+  await sb.from('invite_codes').update({ active: true }).eq('community_id', id);
+  await loadCommunities();
+}
+
+// ── Load members for a community ────────────────────────────
+window.loadMembers = async (communityId, communityName) => {
+  const memberEl = document.getElementById('memberList');
+  memberEl.innerHTML = '<p class="text-soft">Loading…</p>';
+
+  const { data: members } = await sb.from('profiles')
+    .select('full_name, email, block_section, stars_balance, created_at')
+    .eq('community_id', communityId)
+    .order('created_at', { ascending: false });
+
+  if (!members?.length) {
+    memberEl.innerHTML = `<p class="text-soft">No members in ${communityName} yet.</p>`;
+    return;
+  }
+
+  memberEl.innerHTML = `
+    <p style="margin-bottom:var(--sp-4)"><strong>${communityName}</strong> — ${members.length} member${members.length !== 1 ? 's' : ''}</p>
+    <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:var(--fs-sm)">
+      <thead>
+        <tr style="border-bottom:2px solid var(--ink);text-align:left">
+          <th style="padding:var(--sp-2) var(--sp-3)">Name</th>
+          <th style="padding:var(--sp-2) var(--sp-3)">Email</th>
+          <th style="padding:var(--sp-2) var(--sp-3)">Block/Section</th>
+          <th style="padding:var(--sp-2) var(--sp-3)">Stars</th>
+          <th style="padding:var(--sp-2) var(--sp-3)">Joined</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${members.map(m => `
+          <tr style="border-bottom:1px solid rgba(45,27,46,0.08)">
+            <td style="padding:var(--sp-2) var(--sp-3)">${m.full_name || '—'}</td>
+            <td style="padding:var(--sp-2) var(--sp-3)">${m.email}</td>
+            <td style="padding:var(--sp-2) var(--sp-3)">${m.block_section || '—'}</td>
+            <td style="padding:var(--sp-2) var(--sp-3)">⭐ ${m.stars_balance || 0}</td>
+            <td style="padding:var(--sp-2) var(--sp-3)">${new Date(m.created_at).toLocaleDateString('en-IN')}</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+    </div>`;
+};
+</script>
+</body>
+</html>

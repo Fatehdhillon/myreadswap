@@ -1,0 +1,88 @@
+/* =====================================================
+   MY BOOKS
+   ===================================================== */
+.text-danger { color: var(--danger); }
+.link-sm { font-size: var(--fs-xs); font-weight: 700; color: var(--tangerine); }
+
+.shelf-tabs {
+  display: flex;
+  gap: var(--sp-2);
+  border-bottom: 2.5px solid var(--ink);
+  margin-bottom: var(--sp-5);
+}
+.shelf-tab {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  padding: 0.6em 1.4em;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2.5px;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.shelf-tab.active { color: var(--tangerine); border-bottom-color: var(--tangerine); }
+
+.shelf-grid {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) { .shelf-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .shelf-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.shelf-card {
+  background: var(--paper);
+  border: var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.shelf-card-cover {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--paper);
+  text-align: center;
+  padding: var(--sp-3);
+  position: relative;
+}
+.shelf-card-cover::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 10px;
+  background: rgba(0,0,0,0.15);
+}
+.shelf-card-body { padding: var(--sp-4); flex: 1; }
+.shelf-card-body h4 { font-size: var(--fs-sm); margin-bottom: 2px; }
+.shelf-card-author { font-size: var(--fs-xs); color: var(--ink-soft); margin: 0 0 var(--sp-3); }
+.shelf-card-tags { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin-bottom: var(--sp-3); }
+
+.shelf-card-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 0.5em 0.8em;
+  border-radius: var(--radius-sm);
+}
+.status-available { background: var(--leaf-pale); color: var(--leaf); }
+.status-pending   { background: var(--marigold-pale); color: var(--tangerine); }
+.status-match     { background: var(--sky-pale); color: var(--sky-deep); }
+
+.shelf-card-actions {
+  display: flex;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  border-top: 1.5px solid rgba(45,27,46,0.06);
+}

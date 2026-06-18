@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join ReadSwap</title>
+<meta name="description" content="Join your school or society's book swap circle on ReadSwap.">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <img src="assets/mascot.png" alt="">
+      ReadSwap
+    </a>
+    <div class="header-actions">
+      <span class="text-sm text-soft auth-header-hint">Already a member?</span>
+      <a href="login.html" class="btn btn-secondary btn-sm">Log in</a>
+    </div>
+  </div>
+</header>
+
+<main class="auth-main">
+  <div class="wrap-narrow">
+
+    <!-- Progress indicator -->
+    <ol class="step-tracker" aria-label="Sign up progress">
+      <li class="step-tracker-item active" data-step="1">
+        <span class="step-dot">1</span> Invite code
+      </li>
+      <li class="step-tracker-item" data-step="2">
+        <span class="step-dot">2</span> Your details
+      </li>
+      <li class="step-tracker-item" data-step="3">
+        <span class="step-dot">3</span> Add your child
+      </li>
+    </ol>
+
+    <!-- ============ STEP 1: INVITE CODE ============ -->
+    <section class="auth-card" id="step1" data-step-panel="1">
+      <div class="auth-card-head">
+        <img src="assets/mascot.png" alt="" class="auth-mascot">
+        <h1>What's your invite code?</h1>
+        <p class="text-soft">ReadSwap only opens up inside a trusted circle — ask your school or society admin for the code if you don't have one yet.</p>
+      </div>
+
+      <form id="codeForm" novalidate>
+        <div class="field">
+          <label for="inviteCode">Invite code</label>
+          <input type="text" id="inviteCode" name="inviteCode" placeholder="e.g. LOTUS-VALLEY or JM-FLORENCE" autocomplete="off" required>
+          <span class="hint">Not case-sensitive. Find this from your school office or society secretary.</span>
+          <span class="error-text" id="codeError" hidden></span>
+        </div>
+
+        <div class="community-preview" id="communityPreview" hidden>
+          <div class="community-preview-icon">🏫</div>
+          <div>
+            <strong id="communityName">Lotus Valley School</strong>
+            <span class="text-sm text-soft" id="communityMeta">128 families already swapping books here</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="verifyCodeBtn">Verify code</button>
+      </form>
+
+      <p class="text-sm text-soft auth-footnote">
+        Don't have a code? <a href="#contact-admin">Ask us to contact your school or society</a>.
+      </p>
+    </section>
+
+    <!-- ============ STEP 2: PARENT DETAILS ============ -->
+    <section class="auth-card" id="step2" data-step-panel="2" hidden>
+      <div class="auth-card-head">
+        <h1>Create your parent account</h1>
+        <p class="text-soft">You'll use this to list books, browse, and arrange every swap — your child never needs to log in separately.</p>
+      </div>
+
+      <form id="detailsForm" novalidate>
+        <div class="field">
+          <label for="parentName">Your full name</label>
+          <input type="text" id="parentName" name="parentName" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="parentEmail">Email address</label>
+          <input type="email" id="parentEmail" name="parentEmail" autocomplete="email" required>
+          <span class="hint">We'll send swap notifications here.</span>
+        </div>
+
+        <div class="field">
+          <label for="parentPhone">Mobile number</label>
+          <input type="tel" id="parentPhone" name="parentPhone" autocomplete="tel" placeholder="+91 98765 43210" required>
+          <span class="hint">Used to verify your account — never shown to other members.</span>
+        </div>
+
+        <div class="field">
+          <label for="parentPassword">Create a password</label>
+          <input type="password" id="parentPassword" name="parentPassword" autocomplete="new-password" minlength="8" required>
+          <span class="hint">At least 8 characters.</span>
+        </div>
+
+        <div class="field">
+          <label for="blockSection">Block / section <span class="text-soft">(shown to other members instead of your address)</span></label>
+          <input type="text" id="blockSection" name="blockSection" placeholder="e.g. Block C, Tower 2  or  Class 4-B" required>
+        </div>
+
+        <label class="consent-row">
+          <input type="checkbox" id="agreeTerms" required>
+          <span>I agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>, and understand my address will never be shown to other members.</span>
+        </label>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-ghost" data-back-to="1">Back</button>
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ STEP 3: ADD CHILD (LABEL ONLY) ============ -->
+    <section class="auth-card" id="step3" data-step-panel="3" hidden>
+      <div class="auth-card-head">
+        <h1>Add your child</h1>
+        <p class="text-soft">This is just a label for browsing — like "Aryan, Grade 4." Your child won't have their own login.</p>
+      </div>
+
+      <form id="childForm" novalidate>
+        <div id="childRows">
+          <div class="child-row">
+            <div class="field">
+              <label for="childName1">Child's first name</label>
+              <input type="text" id="childName1" name="childName1" required>
+            </div>
+            <div class="field">
+              <label for="childGrade1">Grade / class</label>
+              <input type="text" id="childGrade1" name="childGrade1" placeholder="e.g. Grade 4" required>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-ghost btn-sm" id="addChildBtn">+ Add another child</button>
+
+        <div class="alert alert-info" style="margin-top: var(--sp-5);">
+          <span>🏫</span>
+          <span>For school communities, a class teacher may need to approve new members before swaps can begin.</span>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-ghost" data-back-to="2">Back</button>
+          <button type="submit" class="btn btn-primary">Create my account</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ STEP 4: CHECK YOUR EMAIL (verification required) ============ -->
+    <section class="auth-card center-text" id="stepVerify" data-step-panel="verify" hidden>
+      <img src="assets/mascot.png" alt="" class="auth-mascot">
+      <h1>One last step — check your email</h1>
+      <p class="text-soft">We've sent a verification link to <strong id="verifyEmailSentTo"></strong>. Click it to activate your account before you can log in.</p>
+
+      <div class="alert alert-info" style="text-align:left; margin: var(--sp-4) 0;">
+        <span>📬</span>
+        <span>Didn't get it? Check your spam folder, or <button type="button" class="link-btn" id="resendSignupVerifyBtn">send it again</button>.</span>
+      </div>
+
+      <p class="text-soft text-sm">Once you've verified your email, <a href="login.html">log in here</a>.</p>
+    </section>
+
+    <!-- ============ SUCCESS (shown after email verified — reached via email link) ============ -->
+    <section class="auth-card center-text" id="stepSuccess" data-step-panel="success" hidden>
+      <img src="assets/mascot.png" alt="" class="auth-mascot auth-mascot-celebrate">
+      <h1>You're in! 🎉</h1>
+      <p class="text-soft" id="successMessage">Welcome to the circle! Start by listing a book or two — that's the fastest way to your first swap.</p>
+      <a href="dashboard.html" class="btn btn-primary btn-lg">Go to my dashboard</a>
+    </section>
+
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/signup.js"></script>
+</body>
+</html>

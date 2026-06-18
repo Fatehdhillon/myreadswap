@@ -1,0 +1,88 @@
+/* =====================================================
+   PROFILE
+   ===================================================== */
+.profile-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-5);
+  margin-bottom: var(--sp-6);
+  flex-wrap: wrap;
+}
+.profile-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--sky-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-xl);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.profile-info { flex: 1; }
+.profile-info h1 { font-size: var(--fs-xl); margin-bottom: 4px; }
+.profile-children { margin-top: var(--sp-3); display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.child-chip {
+  background: var(--marigold-pale);
+  border: 2px solid var(--marigold-deep);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  font-family: var(--font-display);
+  padding: 0.3em 0.9em;
+}
+.profile-stars {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.stars-hero {
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-2xl);
+  color: var(--marigold-deep);
+}
+.stars-hero svg { fill: var(--marigold); }
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-6);
+}
+@media (max-width: 480px) { .profile-stats { grid-template-columns: repeat(2, 1fr); } }
+.profile-stat {
+  background: var(--paper);
+  border: var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.profile-stat-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-2xl);
+  line-height: 1;
+}
+.profile-stat-label { font-size: var(--fs-xs); color: var(--ink-soft); font-weight: 600; }
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-5);
+  justify-items: center;
+}
+@media (min-width: 480px) { .badges-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.text-danger { color: var(--danger); }

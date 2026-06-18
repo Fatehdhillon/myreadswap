@@ -1,0 +1,39 @@
+/* ==========================================================================
+   READSWAP — APP SHELL (authenticated pages)
+   ========================================================================== */
+
+.app-main {
+  padding: var(--sp-6) 0 var(--sp-8);
+  min-height: 70vh;
+}
+
+.back-link {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  margin-bottom: var(--sp-4);
+}
+.back-link:hover { color: var(--ink); text-decoration: none; }
+
+.page-head { margin-bottom: var(--sp-6); }
+.page-head h1 { font-size: var(--fs-2xl); margin-bottom: 0.3em; }
+@media (max-width: 599px) {
+  .page-head h1 { font-size: var(--fs-xl); }
+}
+.page-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  margin: var(--sp-7) 0 var(--sp-4);
+}
+.section-title:first-child { margin-top: 0; }

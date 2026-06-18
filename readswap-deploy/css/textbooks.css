@@ -1,0 +1,56 @@
+/* =====================================================
+   TEXTBOOKS
+   ===================================================== */
+.textbook-hero { margin-bottom: var(--sp-6); }
+.textbook-hero h1 { margin-bottom: var(--sp-3); }
+
+.textbook-grid {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 600px)  { .textbook-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .textbook-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.textbook-card {
+  background: var(--paper);
+  border: var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.textbook-card.hidden { display: none; }
+
+.textbook-badge {
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  background: var(--sky-pale);
+  color: var(--sky-deep);
+  border: 2px solid var(--sky-deep);
+  border-radius: var(--radius-pill);
+  padding: 0.25em 0.8em;
+  align-self: flex-start;
+}
+.textbook-info { flex: 1; }
+.textbook-info h4 { font-size: var(--fs-sm); margin-bottom: var(--sp-1); }
+.textbook-meta { display: flex; gap: var(--sp-2); align-items: center; margin-top: var(--sp-2); flex-wrap: wrap; }
+
+/* action-banner used from dashboard CSS but reused here */
+.action-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  background: var(--marigold-pale);
+  border: 2.5px solid var(--tangerine);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4) var(--sp-5);
+  flex-wrap: wrap;
+}
+.action-banner div { flex: 1; min-width: 160px; }
+.action-banner strong { display: block; font-family: var(--font-display); font-size: var(--fs-base); }
+.action-banner p { margin: 0.2em 0 0; font-size: var(--fs-sm); color: var(--ink-soft); }

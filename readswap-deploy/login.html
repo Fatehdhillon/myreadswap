@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — ReadSwap</title>
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <img src="assets/mascot.png" alt="">
+      ReadSwap
+    </a>
+    <div class="header-actions">
+      <span class="text-sm text-soft auth-header-hint">New here?</span>
+      <a href="signup.html" class="btn btn-secondary btn-sm">Join with invite code</a>
+    </div>
+  </div>
+</header>
+
+<main class="auth-main">
+  <div class="wrap-narrow">
+
+    <!-- ============ LOGIN ============ -->
+    <section class="auth-card" id="panelLogin" data-panel="login">
+      <div class="auth-card-head center-text">
+        <img src="assets/mascot.png" alt="" class="auth-mascot">
+        <h1>Welcome back</h1>
+        <p class="text-soft">Log in to list books, check your swaps, and see what's new in your circle.</p>
+      </div>
+
+      <div class="alert alert-danger" id="loginError" hidden>
+        <span>❌</span>
+        <span>That email and password don't match. Try again, or reset your password below.</span>
+      </div>
+      <div class="alert alert-warn" id="unverifiedNotice" hidden>
+        <span>⚠️</span>
+        <span>This email hasn't been verified yet. Check your inbox for the verification link, or <button type="button" class="link-btn" id="resendVerifyBtn">resend it</button>.</span>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" name="loginEmail" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="password-field">
+            <input type="password" id="loginPassword" name="loginPassword" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" data-toggle-for="loginPassword" aria-label="Show password">👁</button>
+          </div>
+        </div>
+
+        <div class="field-inline-end">
+          <button type="button" class="link-btn" id="forgotPasswordLink">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+      </form>
+
+      <p class="text-sm text-soft auth-footnote">
+        New to ReadSwap? <a href="signup.html">Join with an invite code</a>.
+      </p>
+    </section>
+
+    <!-- ============ FORGOT PASSWORD — STEP 1: ENTER EMAIL ============ -->
+    <section class="auth-card" id="panelForgot" data-panel="forgot" hidden>
+      <div class="auth-card-head center-text">
+        <h1>Reset your password</h1>
+        <p class="text-soft">Tell us the email on your account and we'll send a link to verify it's you before you set a new password.</p>
+      </div>
+
+      <form id="forgotForm" novalidate>
+        <div class="field">
+          <label for="forgotEmail">Email address</label>
+          <input type="email" id="forgotEmail" name="forgotEmail" autocomplete="email" required>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-ghost" id="backToLoginBtn">Back to log in</button>
+          <button type="submit" class="btn btn-primary">Send reset link</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ FORGOT PASSWORD — STEP 2: CHECK EMAIL ============ -->
+    <section class="auth-card center-text" id="panelCheckEmail" data-panel="check-email" hidden>
+      <img src="assets/mascot.png" alt="" class="auth-mascot">
+      <h1>Check your inbox</h1>
+      <p class="text-soft">We've sent a verification link to <strong id="sentToEmail">you@example.com</strong>. Open it on this device to set a new password.</p>
+
+      <div class="alert alert-info" style="text-align:left;">
+        <span>📬</span>
+        <span>Didn't get it? Check your spam folder, or <button type="button" class="link-btn" id="resendResetBtn">send it again</button>.</span>
+      </div>
+
+      <button type="button" class="btn btn-secondary btn-sm" id="simulateClickEmailBtn" style="margin-top: var(--sp-5); width:100%; white-space:normal; text-align:center;">
+        (Preview) Simulate clicking the email link →
+      </button>
+    </section>
+
+    <!-- ============ FORGOT PASSWORD — STEP 3: SET NEW PASSWORD ============ -->
+    <section class="auth-card" id="panelNewPassword" data-panel="new-password" hidden>
+      <div class="auth-card-head center-text">
+        <h1>Set a new password</h1>
+        <p class="text-soft">Your email is verified — choose a new password for your account.</p>
+      </div>
+
+      <form id="newPasswordForm" novalidate>
+        <div class="field">
+          <label for="newPassword">New password</label>
+          <div class="password-field">
+            <input type="password" id="newPassword" name="newPassword" autocomplete="new-password" minlength="8" required>
+            <button type="button" class="password-toggle" data-toggle-for="newPassword" aria-label="Show password">👁</button>
+          </div>
+          <span class="hint">At least 8 characters.</span>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm new password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
+          <span class="error-text" id="passwordMatchError" hidden>Passwords don't match.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Set new password</button>
+      </form>
+    </section>
+
+    <!-- ============ PASSWORD RESET SUCCESS ============ -->
+    <section class="auth-card center-text" id="panelResetSuccess" data-panel="reset-success" hidden>
+      <img src="assets/mascot.png" alt="" class="auth-mascot auth-mascot-celebrate">
+      <h1>Password updated!</h1>
+      <p class="text-soft">You can now log in with your new password.</p>
+      <button type="button" class="btn btn-primary btn-lg" id="goToLoginBtn">Back to log in</button>
+    </section>
+
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

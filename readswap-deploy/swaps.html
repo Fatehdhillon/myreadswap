@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Swaps — ReadSwap</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/swaps.css">
+</head>
+<body class="has-tab-bar">
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="dashboard.html" class="brand"><img src="assets/mascot.png" alt="">ReadSwap</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="dashboard.html">Home</a>
+      <a href="my-books.html">My Books</a>
+      <a href="browse.html">Browse</a>
+      <a href="swaps.html" class="active">My Swaps</a>
+      <a href="book-club.html">Book Club</a>
+    </nav>
+    <div class="header-actions">
+      <a href="add-book.html" class="btn btn-primary btn-sm">+ Add book</a>
+      <div class="avatar" title="Anita Sharma">AS</div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="dashboard.html">Home</a><a href="my-books.html">My Books</a><a href="browse.html">Browse</a><a href="swaps.html">My Swaps</a><a href="book-club.html">Book Club</a>
+  </nav>
+</header>
+
+<main class="app-main">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>My Swaps</h1>
+      <p class="text-soft">All your ongoing and completed book exchanges.</p>
+    </div>
+
+    <!-- INCOMING REQUEST — needs action -->
+    <h2 class="swap-section-title" id="incomingSection">Needs your response <span class="badge-count" id="incomingCount">0</span></h2>
+
+    <div class="swap-card swap-card-urgent">
+      <div class="swap-card-books">
+        <div class="swap-book">
+          <div class="swap-cover cover-marigold">Percy Jackson #1</div>
+          <span class="swap-book-label">Your book</span>
+        </div>
+        <div class="swap-arrow">⇄</div>
+        <div class="swap-book">
+          <div class="swap-cover cover-pink">Diary of a Wimpy Kid</div>
+          <span class="swap-book-label">Their offer</span>
+        </div>
+      </div>
+      <div class="swap-card-info">
+        <div class="swap-party">
+          <div class="avatar" style="background:var(--pink-pale); width:36px; height:36px; font-size:0.8rem;">PM</div>
+          <div>
+            <strong>Priya Mehra</strong>
+            <span class="text-xs text-soft">Block A · sent 2 hrs ago</span>
+          </div>
+        </div>
+        <p class="swap-card-note text-soft text-sm">Priya is offering <em>Diary of a Wimpy Kid</em> for Aryan's <em>Percy Jackson #1</em>.</p>
+        <div class="swap-card-actions">
+          <button class="btn btn-primary" onclick="acceptSwap(this)">Accept swap</button>
+          <button class="btn btn-secondary" onclick="declineSwap(this)">Decline</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVE — chat unlocked -->
+    <h2 class="swap-section-title" style="margin-top: var(--sp-7);">Active <span class="badge-count">1</span></h2>
+
+    <div class="swap-card">
+      <div class="swap-card-books">
+        <div class="swap-book">
+          <div class="swap-cover cover-sky">Diary of a Wimpy Kid</div>
+          <span class="swap-book-label">Your book</span>
+        </div>
+        <div class="swap-arrow">⇄</div>
+        <div class="swap-book">
+          <div class="swap-cover cover-leaf">Wonder</div>
+          <span class="swap-book-label">Their book</span>
+        </div>
+      </div>
+      <div class="swap-card-info">
+        <div class="swap-party">
+          <div class="avatar" style="background:var(--sky-pale); width:36px; height:36px; font-size:0.8rem;">KR</div>
+          <div>
+            <strong>Kavita Rao</strong>
+            <span class="text-xs text-soft">Tower 2 · accepted yesterday</span>
+          </div>
+        </div>
+        <div class="swap-status-pill status-active">✅ Accepted — arrange handover</div>
+        <!-- Chat -->
+        <div class="swap-chat" id="chat-1">
+          <div class="chat-msg chat-them">
+            <div class="chat-bubble">Hi! We can meet at the school gate on Monday after pickup?</div>
+            <span class="chat-time">Yesterday 3:45 pm</span>
+          </div>
+          <div class="chat-msg chat-me">
+            <div class="chat-bubble">That works perfectly! My son's in 4B so I'll be there around 3:30.</div>
+            <span class="chat-time">Yesterday 4:02 pm</span>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" class="chat-input" placeholder="Message Kavita…" id="chatInput1" onkeydown="sendChat(event,'chat-1','chatInput1')">
+          <button class="btn btn-primary btn-sm" onclick="sendChatBtn('chat-1','chatInput1')">Send</button>
+        </div>
+        <div class="swap-card-actions" style="margin-top: var(--sp-3);">
+          <button class="btn btn-secondary btn-sm" onclick="markDone(this)">Mark as completed ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLETED -->
+    <h2 class="swap-section-title" style="margin-top: var(--sp-7);">Completed</h2>
+
+    <div class="swap-card swap-card-done">
+      <div class="swap-card-books">
+        <div class="swap-book">
+          <div class="swap-cover cover-tangerine">The BFG</div>
+          <span class="swap-book-label">Your book</span>
+        </div>
+        <div class="swap-arrow">⇄</div>
+        <div class="swap-book">
+          <div class="swap-cover cover-sky">Charlie and the Chocolate Factory</div>
+          <span class="swap-book-label">Their book</span>
+        </div>
+      </div>
+      <div class="swap-card-info">
+        <div class="swap-party">
+          <div class="avatar" style="background:var(--leaf-pale); width:36px; height:36px; font-size:0.8rem;">SP</div>
+          <div>
+            <strong>Sunita Patel</strong>
+            <span class="text-xs text-soft">Block B · completed 3 days ago</span>
+          </div>
+        </div>
+        <div class="swap-status-pill status-done">🎉 Completed · +5 stars earned</div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<nav class="tab-bar" aria-label="Primary mobile">
+  <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-8 9 8M5 10v10h14V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</a>
+  <a href="my-books.html"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h11a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 4h2a1 1 0 0 1 1 1v15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>My Books</a>
+  <a href="browse.html"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Browse</a>
+  <a href="swaps.html" class="active"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7h11l-3-3M17 17H6l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Swaps</a>
+  <a href="book-club.html"><svg viewBox="0 0 24 24" fill="none"><path d="M12 17.3l-5.4 3 1-6-4.6-4 6.1-.6L12 4l2.9 5.7 6.1.6-4.6 4 1 6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Club</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/swaps.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+/* ==========================================================================
+   READSWAP — AUTH PAGES (signup / login)
+   ========================================================================== */
+
+.auth-header-hint { display: none; }
+@media (min-width: 600px) {
+  .auth-header-hint { display: inline; }
+}
+
+.auth-main {
+  padding: var(--sp-7) 0 var(--sp-9);
+  min-height: 70vh;
+}
+
+/* ---- Step tracker ---- */
+.step-tracker {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-5);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--sp-6);
+  flex-wrap: wrap;
+}
+.step-tracker-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+.step-tracker-item.active { color: var(--ink); }
+.step-tracker-item.done { color: var(--leaf); }
+.step-dot {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+.step-tracker-item.active .step-dot { background: var(--tangerine); color: var(--paper); border-color: var(--ink); }
+.step-tracker-item.done .step-dot { background: var(--leaf); color: var(--paper); border-color: var(--leaf); }
+
+/* ---- Card ---- */
+.auth-card {
+  background: var(--paper);
+  border: var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-6) var(--sp-5);
+}
+@media (min-width: 600px) {
+  .auth-card { padding: var(--sp-7) var(--sp-6); }
+}
+
+.auth-card-head { margin-bottom: var(--sp-5); }
+.auth-card-head h1 { font-size: var(--fs-xl); }
+@media (min-width: 600px) {
+  .auth-card-head h1 { font-size: var(--fs-2xl); }
+}
+
+/* Success panels (not auth-card-head) also need capped heading on mobile */
+.auth-card.center-text h1 { font-size: var(--fs-xl); }
+@media (min-width: 600px) {
+  .auth-card.center-text h1 { font-size: var(--fs-2xl); }
+}
+.auth-mascot { width: 84px; margin: 0 auto var(--sp-3); }
+.auth-mascot-celebrate { width: 120px; animation: pop-in 0.5s var(--ease-bounce); }
+@keyframes pop-in {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ---- Community preview (after code verified) ---- */
+.community-preview[hidden] { display: none; }
+.community-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  background: var(--leaf-pale);
+  border: 2px solid var(--leaf);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-4);
+  margin: var(--sp-2) 0 var(--sp-4);
+}
+.community-preview-icon { font-size: 1.8rem; }
+.community-preview strong { display: block; font-family: var(--font-display); }
+
+/* ---- Consent checkbox row ---- */
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7em;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  margin: var(--sp-4) 0;
+  cursor: pointer;
+}
+.consent-row input { width: auto; margin-top: 0.25em; flex-shrink: 0; }
+
+/* ---- Child rows (repeatable) ---- */
+.child-row {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: 1fr;
+  padding-bottom: var(--sp-3);
+  margin-bottom: var(--sp-3);
+  border-bottom: 1.5px dashed rgba(45,27,46,0.15);
+}
+@media (min-width: 480px) {
+  .child-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---- Step actions ---- */
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+  flex-wrap: wrap;
+}
+@media (max-width: 420px) {
+  .step-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .step-actions .btn { width: 100%; }
+}
+
+.auth-footnote {
+  text-align: center;
+  margin: var(--sp-5) 0 0;
+}
+
+/* ---- Password field with show/hide toggle ---- */
+.password-field {
+  position: relative;
+  display: flex;
+}
+.password-field input { padding-right: 2.8em; }
+.password-toggle {
+  position: absolute;
+  right: 0.5em;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0.4em 0.5em;
+  line-height: 1;
+  opacity: 0.6;
+}
+.password-toggle:hover { opacity: 1; }
+
+/* ---- Link-style button (looks like a link, behaves like a button) ---- */
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--sky-deep);
+  font-family: var(--font-body);
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  white-space: nowrap;
+  display: inline;
+}
+.link-btn:hover { color: var(--ink); }
+
+/* ---- Inline-end row (e.g. "Forgot password?") ---- */
+.field-inline-end {
+  display: flex;
+  justify-content: flex-end;
+  margin: -0.5em 0 var(--sp-4);
+  font-size: var(--fs-sm);
+}
